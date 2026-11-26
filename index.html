@@ -1,326 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tehilos Yisroel</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tehilos Yisroel – בית המדרש תהלות ישראל, Antwerpen</title>
+<meta name="description" content="Tehilos Yisroel is a warm and welcoming shul in Antwerp dedicated to Torah, Tefileh and community.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Your Hebrew font: BA-TZELOTANA-BOLD.OTF (capital letters, exactly as on GitHub) must stay in the same folder as this file.
+   If the file is missing, the page falls back to Frank Ruhl Libre automatically. */
+@font-face{font-family:"BA Tzelotana";src:url("BA-TZELOTANA-BOLD.OTF") format("opentype");font-display:swap}
 
-    <style>
-        /* GLOBAL */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f5f0e6;
-            color: #333;
-            line-height: 1.6;
-        }
+:root{
+  --cream:#f5f0e6; --gold:#c8a85a; --gold-text:#7d5f17; --ink:#2b2b2b; --muted:#5d584d; --white:#fff; --line:#e6dcc6;
+  --sans:"Assistant",Arial,sans-serif;
+  --he:"BA Tzelotana","Frank Ruhl Libre","Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);font-size:1.1rem;line-height:1.7;color:var(--ink);background:var(--cream)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold-text);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
 
-      
-        /* HEADER (CENTERED LOGO + SHRINK ON SCROLL) */
-        .gader-header {
-            background: #f5f0e6;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            height: 110px;
-            transition: height 0.3s ease;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-        }
+/* HEADER: logo centred on desktop, logo left + menu button on mobile */
+.site-header{position:sticky;top:0;z-index:100;background:var(--cream);box-shadow:0 2px 6px rgba(0,0,0,.1);transition:padding .3s ease}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;max-width:1200px;margin:0 auto;padding:12px 22px;transition:padding .3s ease}
+.site-header.shrink .bar{padding:6px 22px}
+.header-address{font-weight:600;color:var(--muted);font-size:.98rem}
+.logo-link{justify-self:center;display:block}
+.logo-link img{display:block;height:96px;width:auto;transition:height .3s ease}
+.site-header.shrink .logo-link img{height:52px}
+.nav-links{justify-self:end;display:flex;gap:28px}
+.nav-links a{text-decoration:none;font-weight:600;font-size:1.1rem;padding:6px 2px;border-bottom:2px solid transparent}
+.nav-links a:hover{color:var(--gold-text);border-color:var(--gold)}
+.menu-btn{display:none;justify-self:end;background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;color:var(--ink);padding:4px 8px}
 
-        .gader-header.shrink {
-            height: 70px;
-        }
-
-	.header-address {
-    position: absolute;
-    left: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 16px;
-    color: #555;
-    font-weight: 500;
-    white-space: nowrap;
+@media (max-width:768px){
+  .bar{grid-template-columns:1fr auto}
+  .header-address{display:none}
+  .logo-link{justify-self:start}
+  .logo-link img{height:64px}
+  .menu-btn{display:block}
+  .nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--cream);padding:8px 22px 16px;box-shadow:0 8px 12px rgba(0,0,0,.1)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
 }
 
-        /* LOGO */
-        .logo-link img {
-            height: 160px;
-            transition: height 0.3s ease, transform 0.2s ease;
-        }
+/* HERO */
+.hero{text-align:center;padding:72px 0 56px}
+.hero .he{font-family:var(--he);font-weight:700;font-size:clamp(2.6rem,8vw,4.6rem);line-height:1.2;direction:rtl;color:var(--ink)}
+.hero p.en{margin:10px 0 6px;font-size:1.35rem;color:var(--gold-text);font-weight:700}
+.hero .place{color:var(--muted);margin-bottom:26px}
+.btn{display:inline-block;padding:12px 28px;border-radius:999px;background:var(--gold);color:#2a1d00;font-weight:700;text-decoration:none;margin:4px 6px}
+.btn:hover{background:#d6b86d}
+.btn.line{background:transparent;box-shadow:inset 0 0 0 2px var(--gold-text);color:var(--gold-text)}
+.btn.line:hover{background:rgba(200,168,90,.15)}
 
-        .gader-header.shrink .logo-link img {
-            height: 55px;
-        }
+/* CONTENT CARD */
+.card{background:var(--white);border-radius:14px;padding:40px;box-shadow:0 4px 14px rgba(0,0,0,.07);border-top:5px solid var(--gold)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+h2{font-size:1.5rem;color:var(--gold-text);border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:14px}
+.contact a{color:#1f6aa5;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.contact a:hover{text-decoration:underline}
+.contact .btn{margin:14px 0 0;color:#2a1d00}
 
-        .logo-link:hover img {
-            transform: scale(1.05);
-        }
+/* FOOTER */
+.footer{margin-top:64px;border-top:1px solid var(--line);padding:40px 22px 26px}
+.footer-grid{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px}
+.footer h3{color:var(--gold-text);font-size:1.1rem;margin-bottom:8px}
+.footer a{text-decoration:none}
+.footer a:hover{color:var(--gold-text)}
+.footer li{list-style:none;margin-bottom:4px}
+.footer ul{padding:0}
+.footer-bottom{text-align:center;color:var(--muted);font-size:.9rem;margin-top:28px}
 
-        /* NAV LINKS */
-        .nav-links {
-            position: absolute;
-            right: 20px;
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            color: #333;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover {
-            color: #c8a85a;
-        }
-
-        /* MOBILE MENU */
-        .hamburger {
-            display: none;
-            position: absolute;
-            right: 20px;
-            font-size: 32px;
-            color: #333;
-            cursor: pointer;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                background: #f5f0e6;
-                width: 100%;
-                padding: 20px;
-                top: 110px;
-                right: 0;
-                animation: slideDown 0.3s ease;
-            }
-
-            .nav-links.open {
-                display: flex;
-            }
-
-            .hamburger {
-                display: block;
-            }
-        }
-
-        /* MAIN CONTENT CARD */
-        .container {
-            max-width: 900px;
-            margin: 40px auto;
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            animation: fadeInUp 0.8s ease;
-        }
-
-        /* TITLE */
-        .title {
-            font-family:'BA-TZELOTANA-BOLD.otf';
-            text-align: center;
-            direction: rtl;
-            font-size: 42px;
-            margin-bottom: 30px;
-            color: #333;
-        }
-
-        /* TWO-COLUMN SECTIONS */
-        .content-row {
-            display: flex;
-            gap: 40px;
-            flex-wrap: wrap;
-        }
-
-        .section {
-            flex: 1;
-            min-width: 300px;
-        }
-
-        .section h2 {
-            color: #c8a85a;
-            margin-bottom: 12px;
-            font-size: 24px;
-            border-bottom: 2px solid #c8a85a;
-            padding-bottom: 6px;
-        }
-
-        .about {
-            text-align: right;
-            font-size: 20px;
-            line-height: 1.8;
-        }
-
-        .contact {
-            text-align: left;
-            font-size: 18px;
-            line-height: 1.7;
-        }
-
-        .contact a {
-            color: #2980b9;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .contact a:hover {
-            text-decoration: underline;
-        }
-
-        /* FOOTER */
-        .footer {
-            background: #f5f0e6;
-            color: #333;
-            padding: 40px 20px;
-            font-size: 16px;
-            border-top: 1px solid #ddd;
-            margin-top: 60px;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 30px;
-            margin-bottom: 20px;
-        }
-
-        .footer h4 {
-            margin-bottom: 10px;
-            color: #c8a85a;
-            font-size: 18px;
-        }
-
-        .footer a {
-            color: #333;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .footer a:hover {
-            color: #c8a85a;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            font-size: 14px;
-            color: #777;
-            margin-top: 20px;
-        }
-
-        /* ANIMATIONS */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:600px){.card{padding:26px}}
+</style>
 </head>
-
 <body>
 
+<header class="site-header" id="top">
+  <div class="bar">
+    <div class="header-address">Belgielei 131, Antwerpen, Belgium</div>
+    <a class="logo-link" href="index.html" aria-label="Tehilos Yisroel home"><img src="logo.png" alt="Tehilos Yisroel logo"></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav-links" id="nav" aria-label="Main">
+      <a href="donate.html">Donations</a>
+      <a href="#contact">Contact</a>
+      <a href="kolel.html" lang="he">כולל ערב</a>
+    </nav>
+  </div>
+</header>
 
-<div class="gader-header">
-	<div class="header-address">
-    Belgielei 131, Antwerpen, Belgium
-</div>
-    <a class="logo-link" href="index.html">
-        <img src="logo.png" alt="logo">
-    </a>
-
-    <div class="hamburger" onclick="toggleMenu()">☰</div>
-
-    <div class="nav-links">
-       	<a href="donate.html">Donations</a>
-	<a href=".html">Contact</a>
-	<a href="kolel.html">כולל ערב</a>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="he" lang="he" dir="rtl">בית המדרש תהלות ישראל</div>
+      <p class="en">Tehilos Yisroel</p>
+      <p class="place">Belgielei 131, 2018 Antwerpen, Belgium</p>
+      <a class="btn" href="donate.html">Donate</a>
+      <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Belgielei+131+2018+Antwerpen+Belgium" target="_blank" rel="noopener">Get directions</a>
     </div>
-</div>
+  </div>
 
-<div class="container">
+  <div class="wrap">
+    <div class="card">
+      <div class="cols">
+        <section class="about" id="about">
+          <h2>About Us</h2>
+          <p>Tehilos Yisroel is a warm and welcoming shull dedicated to Torah, Tefileh, and community. We strive to create a respectful and uplifting environment for all who join us.</p>
+        </section>
 
-    <div class="title">בית המדרש תהלות ישראל</div>
-
-    <div class="content-row">
-
-        <div class="section about">
-            <h2>About Us</h2>
-          
-             <p> Tehilos Yisroel is a warm and welcoming shull dedicated to Torah, Tefileh, 		and community.
-                We strive to create a respectful and uplifting environment for all who join 		us. </p>
-           
-        </div>
-
-        <div class="section contact">
-            <h2>Contact</h2>
-            <p>
-                Email: <a href="mailto:tehiloisyisroel@gmail.com">					tehiloisyisroel@gmail.com</a><br>
-                Address: Belgielei 131, 2018 Antwerpen, Belgium
-            </p>
-        </div>
-
+        <section class="contact" id="contact">
+          <h2>Contact</h2>
+          <p>
+            Email: <a href="mailto:tehiloisyisroel@gmail.com">tehiloisyisroel@gmail.com</a><br>
+            Address: Belgielei 131, 2018 Antwerpen, Belgium
+          </p>
+          <a class="btn" href="mailto:tehiloisyisroel@gmail.com">Send an email</a>
+        </section>
+      </div>
     </div>
+  </div>
+</main>
 
-</div>
-<div class="footer">
-
-    <div class="footer-grid">
-        <div>
-            <h4>Tehilos Yisroel</h4>
-            <p>Belgielei 131<br>2018 Antwerpen<br>Belgium</p>
-        </div>
-
-        <div>
-            <h4>Contact</h4>
-            <p>
-                Email: <a href="mailto:tehiloisyisroel@gmail.com">tehiloisyisroel@gmail.com</a><br>
-                Address: Belgielei 131, 2018 Antwerpen
-            </p>
-        </div>
-
-        <div>
-            <h4>Quick Links</h4>
-            <p><a href="index.html">Home</a></p>
-            <p><a href="donate.html">Donate</a></p>
-	<p><a href=".html">Contact</a></p>
-
-        </div>
-
-           </div>
-
-    <div class="footer-bottom">
-        © Tehilos Yisroel — All Rights Reserved
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <h3>Tehilos Yisroel</h3>
+      <p>Belgielei 131<br>2018 Antwerpen<br>Belgium</p>
     </div>
+    <div>
+      <h3>Contact</h3>
+      <p><a href="mailto:tehiloisyisroel@gmail.com">tehiloisyisroel@gmail.com</a></p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="kolel.html" lang="he">כולל ערב</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="yr">2026</span> Tehilos Yisroel. All rights reserved.</div>
+</footer>
 
-</div>
 <script>
-    function toggleMenu() {
-        document.querySelector('.nav-links').classList.toggle('open');
-    }
+const header = document.querySelector(".site-header");
+const nav = document.getElementById("nav");
+const btn = document.getElementById("menuBtn");
 
-    window.addEventListener('scroll', function() {
-        const header = document.querySelector('.gader-header');
-        if (window.scrollY > 50) header.classList.add('shrink');
-        else header.classList.remove('shrink');
-    });
+btn.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  btn.setAttribute("aria-expanded", open);
+  btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+});
+nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); btn.setAttribute("aria-expanded", false); } });
+
+window.addEventListener("scroll", () => header.classList.toggle("shrink", window.scrollY > 50), { passive: true });
+document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
-
 </body>
-
 </html>
