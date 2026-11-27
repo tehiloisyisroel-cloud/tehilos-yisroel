@@ -1,0 +1,91 @@
+/* Tehilos Yisroel: shared design for every page. Change colours and fonts here once. */
+@font-face{font-family:"BA Tzelotana";src:url("BA-TZELOTANA-BOLD.OTF") format("opentype");font-display:swap}
+
+:root{
+  --cream:#f5f0e6; --gold:#c8a85a; --gold-text:#7d5f17; --ink:#2b2b2b; --muted:#5d584d;
+  --white:#fff; --line:#e6dcc6;
+  --sans:"Assistant",Arial,sans-serif;
+  --he:"BA Tzelotana","Frank Ruhl Libre","Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);font-size:1.1rem;line-height:1.7;color:var(--ink);background:var(--cream)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold-text);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+[lang="he"]{font-family:var(--he)}
+
+/* HEADER */
+.site-header{position:sticky;top:0;z-index:100;background:var(--cream);box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;max-width:1200px;margin:0 auto;padding:12px 22px;transition:padding .3s ease}
+.site-header.shrink .bar{padding:6px 22px}
+.header-address{font-weight:600;color:var(--muted);font-size:.98rem}
+.logo-link{justify-self:center;display:block}
+.logo-link img{display:block;height:96px;width:auto;transition:height .3s ease}
+.site-header.shrink .logo-link img{height:52px}
+.nav-links{justify-self:end;display:flex;gap:28px}
+.nav-links a{text-decoration:none;font-weight:600;font-size:1.1rem;padding:6px 2px;border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--gold-text);border-color:var(--gold)}
+.menu-btn{display:none;justify-self:end;background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;color:var(--ink);padding:4px 8px}
+@media (max-width:768px){
+  .bar{grid-template-columns:1fr auto}
+  .header-address{display:none}
+  .logo-link{justify-self:start}
+  .logo-link img{height:64px}
+  .menu-btn{display:block}
+  .nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--cream);padding:8px 22px 16px;box-shadow:0 8px 12px rgba(0,0,0,.1)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
+}
+
+/* HERO (home page) and PAGE HEAD (other pages) */
+.hero{text-align:center;padding:72px 0 56px}
+.hero .he{font-family:var(--he);font-weight:700;font-size:clamp(2.6rem,8vw,4.6rem);line-height:1.2;color:var(--ink)}
+.hero p.en{margin:10px 0 6px;font-size:1.35rem;color:var(--gold-text);font-weight:700}
+.hero .place{color:var(--muted);margin-bottom:26px}
+.page-head{text-align:center;padding:56px 0 30px}
+.page-head h1{font-size:clamp(2rem,6vw,3rem);line-height:1.25;color:var(--ink)}
+.page-head h1[lang="he"]{font-family:var(--he)}
+.page-head p{max-width:34em;margin:12px auto 0;color:var(--muted);font-size:1.2rem}
+
+/* BUTTONS */
+.btn{display:inline-block;padding:12px 28px;border-radius:999px;background:var(--gold);color:#2a1d00;font-weight:700;font-size:1.1rem;text-decoration:none;margin:6px}
+.btn:hover{background:#d6b86d}
+.btn.line{background:transparent;box-shadow:inset 0 0 0 2px var(--gold-text);color:var(--gold-text)}
+.btn.line:hover{background:rgba(200,168,90,.15)}
+.btn-row{text-align:center;margin:24px 0 6px}
+
+/* CARD */
+.card{background:var(--white);border-radius:14px;padding:40px;box-shadow:0 4px 14px rgba(0,0,0,.07);border-top:5px solid var(--gold);margin-bottom:28px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+h2{font-size:1.5rem;color:var(--gold-text);border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:14px}
+h2[lang="he"]{font-family:var(--he)}
+.card p+p{margin-top:12px}
+.contact a:not(.btn),.policy a{color:#1f6aa5;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.contact a:not(.btn):hover,.policy a:hover{text-decoration:underline}
+.note{color:var(--muted);font-size:1rem;text-align:center}
+.policy h2{margin-top:6px}
+.policy h2:not(:first-child){margin-top:28px}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px}
+.photo{border:0;padding:0;background:none;cursor:pointer;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.photo img{display:block;width:100%;height:180px;object-fit:cover;transition:transform .25s}
+.photo:hover img{transform:scale(1.04)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:2000}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:92%;max-height:90%;border-radius:12px}
+.lb-close{position:absolute;top:14px;right:22px;background:none;border:0;color:#fff;font-size:2.8rem;cursor:pointer;line-height:1}
+
+/* FOOTER */
+.footer{margin-top:40px;border-top:1px solid var(--line);padding:40px 22px 26px}
+.footer-grid{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px}
+.footer h3{color:var(--gold-text);font-size:1.1rem;margin-bottom:8px}
+.footer a{text-decoration:none}
+.footer a:hover{color:var(--gold-text)}
+.footer ul{padding:0}
+.footer li{list-style:none;margin-bottom:4px}
+.footer-bottom{text-align:center;color:var(--muted);font-size:.9rem;margin-top:28px}
+
+@media (max-width:600px){.card{padding:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
