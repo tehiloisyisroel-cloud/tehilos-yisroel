@@ -42,6 +42,7 @@ a{color:inherit}
 .hero{text-align:center;padding:72px 0 56px}
 .hero .he{font-family:var(--he);font-weight:700;font-size:clamp(2.6rem,8vw,4.6rem);line-height:1.2;color:var(--ink)}
 .hero p.en{margin:10px 0 6px;font-size:1.35rem;color:var(--gold-text);font-weight:700}
+.hero .tag{letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;font-weight:700;color:var(--muted)}
 .hero .place{color:var(--muted);margin-bottom:26px}
 .page-head{text-align:center;padding:56px 0 30px}
 .page-head h1{font-size:clamp(2rem,6vw,3rem);line-height:1.25;color:var(--ink)}
